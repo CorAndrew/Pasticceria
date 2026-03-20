@@ -9,14 +9,14 @@ namespace Pasticceria
     {
         // Definire gli enum per frolla e marmellata
         enum TipoDiFrolla
-        { 
-            Classica, 
+        {
+            Classica,
             Integrale
         }
-        enum Marmellata 
-        { 
-            Albicocca, 
-            Fragola 
+        enum Marmellata
+        {
+            Albicocca,
+            Fragola
         }
 
         // Definire la struttura Crostata
@@ -200,6 +200,34 @@ namespace Pasticceria
                 }
             }
         }
-    }
+        private void btnOrdina_Click(object sender, EventArgs e)
+        {
+            if (pos > 1)
+            {
+                for (int i = 0; i < pos - 1; i++)
+                {
+                    for (int j = 0; j < pos - i - 1; j++)
+                    {
+                        // string.Compare restituisce un numero > 0 se il primo nome è alfabeticamente dopo il secondo
+                        if (string.Compare(ricette[j].nome, ricette[j + 1].nome, StringComparison.OrdinalIgnoreCase) > 0)
+                        {
+                            // Effettuare lo scambio usando una variabile temporanea dello stesso tipo della struct
+                            Crostata temp = ricette[j];
+                            ricette[j] = ricette[j + 1];
+                            ricette[j + 1] = temp;
+                        }
+                    }
+                }
+                MostraArray();
+
+                MessageBox.Show("Ricette ordinate alfabeticamente");
+            }
+            else
+            {
+                MessageBox.Show("Inserire almeno due ricette");
+            }
+        }
     }
 }
+
+    
